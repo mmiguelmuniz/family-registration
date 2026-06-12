@@ -1,0 +1,12 @@
+{
+  "name": "portal-ear-functions",
+  "version": "1.0.0",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-functions": "^7.2.5",
+    "node-fetch": "^2.6.9"
+  }
+}

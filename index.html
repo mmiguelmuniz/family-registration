@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Family Registration Update — American School of Recife</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #287A97;   /* azul EAR — Pantone P 114-14 C */
+      --navy2:  #1d6a84;
+      --red:    #D41116;   /* vermelho EAR — Pantone P 48-16 C */
+      --red2:   #b80e12;
+      --white:  #ffffff;
+      --cream:  #f7f8fc;
+      --light:  #dde3f0;
+      --gray:   #6b7280;
+      --green:  #1e7e5a;
+      --gold:   #c9a84c;
+      --shadow: 0 8px 40px rgba(0,40,104,.15);
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #1a1a2e;
+    }
+
+    /* ── STARS BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 10% 10%, rgba(191,10,48,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 90% 80%, rgba(0,40,104,.1) 0%, transparent 55%),
+        linear-gradient(180deg, #f7f8fc 0%, #eef1f8 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      background: var(--navy);
+      border-bottom: 4px solid var(--red);
+      padding: 0 40px;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .logo-wrap {
+      width: 70px; height: 70px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .logo-placeholder {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      text-align: center;
+    }
+
+    .header-text { flex: 1; }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--white);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      margin-top: 3px;
+      letter-spacing: .4px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-opt {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s, color .2s;
+      color: var(--navy);
+      background: transparent;
+      letter-spacing: .3px;
+    }
+
+    .lang-opt.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+
+    .lang-opt:hover:not(.active) { background: rgba(0,0,0,.06); }
+
+    .lang-flag { font-size: 16px; line-height: 1; }
+
+    .lang-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(0,0,0,.12);
+      flex-shrink: 0;
+    }
+
+    /* ── RED STRIPE ── */
+    .stripe {
+      position: relative;
+      z-index: 10;
+      background: var(--red);
+      height: 6px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeUp .45s ease both;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .avatar {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .card-header-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .card-header-info p { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 4px; }
+
+    .btn-logout {
+      margin-left: auto;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,.3);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s;
+    }
+
+    .btn-logout:hover { background: rgba(255,255,255,.1); }
+
+    /* ── FORM BODY ── */
+    .form-body { padding: 40px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--red);
+      margin-bottom: 22px;
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title:first-of-type { margin-top: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+    /* ── FIELDS ── */
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--navy);
+    }
+
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--light);
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #1a1a2e;
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(0,40,104,.1);
+    }
+
+    input.modified { border-color: var(--red); background: #fff8f8; }
+    input[readonly], select[readonly] { background: #f0f2f8; color: var(--gray); cursor: default; }
+
+    .readonly-tag {
+      display: inline-block;
+      font-size: 10px;
+      background: #e8eaf2;
+      color: var(--gray);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .change-indicator {
+      display: none;
+      font-size: 11px;
+      color: var(--red);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .change-indicator.show { display: block; }
+
+    /* ── ALUNOS ── */
+    .aluno-tag {
+      display: inline-block;
+      background: rgba(0,40,104,.08);
+      border: 1px solid rgba(0,40,104,.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--navy);
+      margin: 3px;
+      font-weight: 500;
+    }
+
+    .alunos-wrap { display: flex; flex-wrap: wrap; padding: 8px 0; }
+
+    /* ── CHANGES BOX ── */
+    .changes-box {
+      background: #fff5f5;
+      border: 1.5px solid rgba(191,10,48,.25);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 22px 0;
+      display: none;
+    }
+
+    .changes-box.show { display: block; }
+
+    .changes-box h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .change-item {
+      font-size: 13px;
+      color: #333;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(191,10,48,.1);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .change-item:last-child { border-bottom: none; }
+    .change-item .field-name { font-weight: 600; min-width: 130px; color: var(--navy); }
+    .change-item .old-val { color: var(--red); text-decoration: line-through; font-size: 12px; }
+    .change-item .arrow { color: var(--gray); }
+    .change-item .new-val { color: var(--green); font-weight: 500; }
+
+    /* ── ALERTS ── */
+    .alert {
+      border-radius: 10px;
+      padding: 13px 17px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert.show { display: flex; }
+    .alert-error { background: #fdecea; border: 1.5px solid #e57373; color: #c62828; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+    }
+
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: var(--white);
+      width: 100%;
+      box-shadow: 0 4px 18px rgba(0,40,104,.3);
+    }
+
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 26px rgba(0,40,104,.45); transform: translateY(-1px); }
+
+    .btn-save {
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      color: var(--white);
+      width: 100%;
+      box-shadow: 0 4px 18px rgba(191,10,48,.3);
+    }
+
+    .btn-save:hover:not(:disabled) { box-shadow: 0 6px 26px rgba(191,10,48,.45); transform: translateY(-1px); }
+
+    /* ── LOGIN CARD ── */
+    .login-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 52px 60px;
+      box-shadow: var(--shadow);
+      max-width: 460px;
+      margin: 0 auto;
+      animation: fadeUp .45s ease both;
+      border-top: 4px solid var(--red);
+    }
+
+    .login-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 26px;
+    }
+
+    .login-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--white); stroke-width: 1.8; }
+
+    .login-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .login-card .subtitle {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* ── THANK YOU SCREEN ── */
+    #thankYouScreen {
+      display: none;
+      animation: fadeUp .5s ease both;
+    }
+
+    .ty-card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .ty-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      border-bottom: 4px solid var(--red);
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .ty-confetti {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 24px;
+    }
+
+    .ty-confetti span {
+      width: 4px;
+      height: 22px;
+      border-radius: 2px;
+      animation: confettiFall .6s ease both;
+    }
+
+    .ty-seal {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      border: 2px solid rgba(255,255,255,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      animation: popIn .5s .1s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .ty-seal svg {
+      width: 36px; height: 36px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck .5s .55s ease forwards;
+    }
+
+    .ty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .ty-name { color: #ffcdd5; }
+
+    .ty-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      line-height: 1.7;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .ty-body { padding: 36px 40px; }
+
+    .ty-summary {
+      background: #f7f8fc;
+      border: 1px solid var(--light);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .ty-sum-title {
+      font-size: 11px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .ty-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--light);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ty-item:last-child { border-bottom: none; }
+    .ty-item-field { font-size: 12px; color: var(--navy); font-weight: 600; min-width: 120px; }
+    .ty-item-vals { font-size: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .ty-old { color: var(--red); text-decoration: line-through; }
+    .ty-arr { color: var(--gray); font-size: 10px; }
+    .ty-new { color: var(--green); font-weight: 600; }
+
+    .ty-timestamp {
+      font-size: 12px;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .ty-timestamp svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .ty-protocol {
+      display: inline-block;
+      background: rgba(0,40,104,.07);
+      border: 1px solid rgba(0,40,104,.15);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--navy);
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-bottom: 24px;
+    }
+
+    .ty-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      padding: 10px 28px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s, color .2s;
+    }
+
+    .ty-btn:hover { background: var(--navy); color: var(--white); }
+
+    /* ── SPINNER ── */
+    .spinner {
+      width: 17px; height: 17px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      background: var(--navy);
+      border-top: 3px solid var(--red);
+      padding: 24px 40px;
+      text-align: center;
+    }
+
+    .footer-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .footer-dev {
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .3px;
+    }
+
+    .footer-dev span { color: rgba(255,255,255,.6); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes popIn    { from { opacity:0; transform:scale(0.4); } to { opacity:1; transform:scale(1); } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    @keyframes spin     { to { transform:rotate(360deg); } }
+    @keyframes confettiFall { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .login-card { padding: 36px 24px; }
+      .form-body { padding: 24px 20px; }
+      .card-header { padding: 22px 20px; flex-wrap: wrap; }
+      .btn-logout { margin-left: 0; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      header { padding: 0 20px; }
+      .ty-header { padding: 36px 24px; }
+      .ty-body { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap" id="logoWrap">
+      <!-- Substitua o src abaixo pelo caminho da logo da escola -->
+      <img id="schoolLogo" src="./LOGO1.png" alt="American School of Recife"
+           onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+           style="display:block;"/>
+      <div id="logoFallback" class="logo-placeholder" style="display:none; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; padding:4px;">
+        <span style="font-size:13px; color:var(--navy); font-weight:700;">ASR</span>
+      </div>
+    </div>
+    <div class="header-text">
+      <h1 data-en="Family Registration Update" data-pt="Atualização Cadastral">Family Registration Update</h1>
+      <p data-en="American School of Recife — School Year 2026–2027" data-pt="American School of Recife — Ano Letivo 2026–2027">American School of Recife — School Year 2026–2027</p>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-opt active" id="langOptEN" onclick="setLang('en')">
+        <span class="lang-flag">🇺🇸</span> EN
+      </button>
+      <div class="lang-divider"></div>
+      <button class="lang-opt" id="langOptPT" onclick="setLang('pt')">
+        <span class="lang-flag">🇧🇷</span> PT
+      </button>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ═══ LOGIN ═══════════════════════════════════════════════════════ -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+      </div>
+      <h2 data-en="Welcome" data-pt="Bem-vindo(a)">Welcome</h2>
+      <p class="subtitle" data-en="Enter your CPF to access and update your family's registration information." data-pt="Digite seu CPF para acessar e atualizar os dados cadastrais da sua família.">Enter your CPF to access and update your family's registration information.</p>
+
+      <div id="loginAlert" class="alert alert-error">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="loginAlertMsg">CPF not found.</span>
+      </div>
+
+      <div class="field-group" style="margin-bottom:20px;">
+        <label for="cpfInput" data-en="RESPONSIBLE PARTY'S CPF" data-pt="CPF DO RESPONSÁVEL">RESPONSIBLE PARTY'S CPF</label>
+        <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" autocomplete="off"/>
+      </div>
+
+      <button class="btn btn-primary" id="btnLogin" onclick="doLogin()">
+        <span id="loginBtnText" data-en="Access Registration" data-pt="Acessar Cadastro">Access Registration</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ PERFIL / FORMULÁRIO ══════════════════════════════════════════ -->
+  <div id="profileScreen" style="display:none;">
+    <div class="card">
+      <div class="card-header">
+        <div class="avatar" id="avatarInitial">?</div>
+        <div class="card-header-info">
+          <h2 id="profileName">—</h2>
+          <p id="profileMeta">—</p>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" id="btnLogout" data-en="← Exit" data-pt="← Sair">← Exit</button>
+      </div>
+
+      <div class="form-body">
+
+        <div id="saveErrorAlert" class="alert alert-error">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="saveErrorMsg">Connection error.</span>
+        </div>
+
+        <!-- Identificação -->
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          <span data-en="Identification" data-pt="Identificação">Identification</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label data-en="CLIENT CODE" data-pt="CÓDIGO DO CLIENTE">CLIENT CODE <span class="readonly-tag" data-en="read only" data-pt="somente leitura">read only</span></label>
+            <input type="text" id="f_cliFor" readonly/>
+          </div>
+          <div class="field-group">
+            <label data-en="STUDENT ID" data-pt="ID DO(A) ALUNO(A)">STUDENT ID <span class="readonly-tag" data-en="read only" data-pt="somente leitura">read only</span></label>
+            <input type="text" id="f_idAluno" readonly/>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <label data-en="ENROLLED STUDENTS" data-pt="ALUNOS MATRICULADOS">ENROLLED STUDENTS <span class="readonly-tag" data-en="read only" data-pt="somente leitura">read only</span></label>
+          <div class="alunos-wrap" id="alunosWrap"></div>
+        </div>
+
+        <!-- Dados Pessoais -->
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-en="Personal Information" data-pt="Dados Pessoais">Personal Information</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label data-en="RESPONSIBLE PARTY'S NAME" data-pt="NOME DO RESPONSÁVEL">RESPONSIBLE PARTY'S NAME</label>
+            <input type="text" id="f_contratante" data-label-en="Responsible's Name" data-label-pt="Nome do Responsável" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_contratante">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="EMAIL" data-pt="E-MAIL">EMAIL</label>
+            <input type="email" id="f_email" data-label-en="Email" data-label-pt="E-mail" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_email">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="PHONE" data-pt="TELEFONE">PHONE</label>
+            <input type="tel" id="f_telefone" data-label-en="Phone" data-label-pt="Telefone" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_telefone">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="NATIONALITY" data-pt="NACIONALIDADE">NATIONALITY</label>
+            <input type="text" id="f_nacionalidade" data-label-en="Nationality" data-label-pt="Nacionalidade" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_nacionalidade">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="MARITAL STATUS" data-pt="ESTADO CIVIL">MARITAL STATUS</label>
+            <select id="f_estadoCivil" data-label-en="Marital Status" data-label-pt="Estado Civil" onchange="markChanged(this)">
+              <option value="" data-en="Select…" data-pt="Selecione…">Select…</option>
+              <option value="Solteiro(a)" data-en="Single" data-pt="Solteiro(a)">Single</option>
+              <option value="Casado(a)" data-en="Married" data-pt="Casado(a)">Married</option>
+              <option value="Divorciado(a)" data-en="Divorced" data-pt="Divorciado(a)">Divorced</option>
+              <option value="Viúvo(a)" data-en="Widowed" data-pt="Viúvo(a)">Widowed</option>
+              <option value="União Estável" data-en="Domestic Partnership" data-pt="União Estável">Domestic Partnership</option>
+              <option value="Separado(a)" data-en="Separated" data-pt="Separado(a)">Separated</option>
+            </select>
+            <span class="change-indicator" id="ind_f_estadoCivil">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+        </div>
+
+        <!-- Documentos -->
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-en="Documents" data-pt="Documentos">Documents</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label data-en="CPF" data-pt="CPF">CPF <span class="readonly-tag" data-en="read only" data-pt="somente leitura">read only</span></label>
+            <input type="text" id="f_cpf" readonly/>
+          </div>
+          <div class="field-group">
+            <label data-en="RG (Brazilian ID)" data-pt="RG">RG (Brazilian ID)</label>
+            <input type="text" id="f_rg" data-label-en="RG" data-label-pt="RG" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_rg">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+        </div>
+
+        <!-- Endereço -->
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-en="Address" data-pt="Endereço">Address</span>
+        </div>
+
+        <div class="field-group" style="margin-bottom:16px;">
+          <label data-en="STREET ADDRESS" data-pt="LOGRADOURO">STREET ADDRESS</label>
+          <input type="text" id="f_logradouro" data-label-en="Street Address" data-label-pt="Logradouro" oninput="markChanged(this)"/>
+          <span class="change-indicator" id="ind_f_logradouro">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field-group">
+            <label data-en="NUMBER" data-pt="NÚMERO">NUMBER</label>
+            <input type="text" id="f_numero" data-label-en="Number" data-label-pt="Número" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_numero">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="NEIGHBORHOOD" data-pt="BAIRRO">NEIGHBORHOOD</label>
+            <input type="text" id="f_bairro" data-label-en="Neighborhood" data-label-pt="Bairro" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_bairro">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+          <div class="field-group">
+            <label data-en="CITY" data-pt="CIDADE">CITY</label>
+            <input type="text" id="f_cidade" data-label-en="City" data-label-pt="Cidade" oninput="markChanged(this)"/>
+            <span class="change-indicator" id="ind_f_cidade">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+          </div>
+        </div>
+
+        <div class="field-group" style="max-width:200px;">
+          <label data-en="STATE (UF)" data-pt="ESTADO (UF)">STATE (UF)</label>
+          <select id="f_estado" data-label-en="State" data-label-pt="Estado" onchange="markChanged(this)">
+            <option value="">--</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+          <span class="change-indicator" id="ind_f_estado">● <span data-en="Field modified" data-pt="Campo alterado">Field modified</span></span>
+        </div>
+
+        <!-- Resumo alterações -->
+        <div class="changes-box" id="changesBox">
+          <h4 data-en="📝 Changes to be saved" data-pt="📝 Alterações a serem salvas">📝 Changes to be saved</h4>
+          <div id="changesList"></div>
+        </div>
+
+        <!-- Upload de documentos comprobatórios — gerado dinamicamente pelo JS -->
+        <div id="docUploadContainer"></div>
+
+        <!-- Botão salvar -->
+        <button class="btn btn-save" id="btnSave" onclick="doSave()" disabled>
+          <span id="saveBtnText" data-en="Save Changes" data-pt="Salvar Alterações">Save Changes</span>
+        </button>
+
+        <p style="text-align:center;font-size:12px;color:var(--gray);margin-top:12px;" data-en="Only modified fields will be sent. All changes are recorded with date and time." data-pt="Apenas os campos alterados serão enviados. O registro ficará salvo com data e horário.">Only modified fields will be sent. All changes are recorded with date and time.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ THANK YOU ════════════════════════════════════════════════════ -->
+  <div id="thankYouScreen">
+    <div class="ty-card">
+      <div class="ty-header">
+        <div class="ty-confetti">
+          <span style="background:#fff;animation-delay:.00s"></span>
+          <span style="background:var(--red);animation-delay:.08s"></span>
+          <span style="background:#fff;animation-delay:.16s"></span>
+          <span style="background:var(--red);animation-delay:.04s"></span>
+          <span style="background:#fff;animation-delay:.12s"></span>
+          <span style="background:var(--red);animation-delay:.20s"></span>
+          <span style="background:#fff;animation-delay:.08s"></span>
+        </div>
+        <div class="ty-seal">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 16 4 11"/></svg>
+        </div>
+        <div class="ty-title" id="tyTitle">Thank you, <span class="ty-name" id="tyName">—</span>!</div>
+        <p class="ty-subtitle" id="tySubtitle" data-en="Your information has been successfully updated and is already recorded in our system." data-pt="Suas informações foram atualizadas com sucesso e já estão registradas no nosso sistema.">Your information has been successfully updated and is already recorded in our system.</p>
+      </div>
+
+      <div class="ty-body" style="text-align:center;">
+        <div class="ty-summary" id="tySummary" style="text-align:left;"></div>
+
+        <div class="ty-timestamp" id="tyTimestamp">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="tyTs">—</span>
+        </div>
+
+        <div class="ty-protocol" id="tyProtocol">—</div>
+
+        <br/>
+        <button class="ty-btn" onclick="doLogout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <span data-en="Back to Home" data-pt="Voltar ao Início">Back to Home</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-school">American School of Recife</div>
+  <div class="footer-dev" data-en="Developed by <span>Miguel Muniz</span> — IT Department" data-pt="Desenvolvido por <span>Miguel Muniz</span> — Equipe de TI">Developed by <span>Miguel Muniz</span> — IT Department</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════════
+// Proxy URL — Cloud Function no Firebase (sem CORS)
+const PROXY_URL = 'https://proxy-p43ji2dxja-uc.a.run.app';
+
+// Logo — coloque logo.png na mesma pasta e descomente:
+// document.addEventListener('DOMContentLoaded', () => {
+//   document.getElementById('schoolLogo').src = 'logo.png';
+// });
+
+// ══════════════════════════════════════════════════════
+//  IDIOMA
+// ══════════════════════════════════════════════════════
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const isEN  = lang === 'en';
+  document.getElementById('langOptEN').classList.toggle('active', isEN);
+  document.getElementById('langOptPT').classList.toggle('active', !isEN);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) el.innerHTML = val;
+  });
+  document.querySelectorAll('[data-label-en]').forEach(el => {
+    el.dataset.label = el.getAttribute('data-label-' + lang) || '';
+  });
+}
+
+// ══════════════════════════════════════════════════════
+//  CAMPOS EDITÁVEIS
+// ══════════════════════════════════════════════════════
+const EDITABLE_FIELDS = [
+  { id: 'f_contratante',  col: 'Contratante',  labelEN: 'Responsible Name',  labelPT: 'Nome do Responsável' },
+  { id: 'f_email',        col: 'Email',         labelEN: 'Email',             labelPT: 'E-mail' },
+  { id: 'f_telefone',     col: 'Telefone',      labelEN: 'Phone',             labelPT: 'Telefone' },
+  { id: 'f_nacionalidade',col: 'Nacionalidade', labelEN: 'Nationality',       labelPT: 'Nacionalidade' },
+  { id: 'f_estadoCivil',  col: 'EstadoCivil',   labelEN: 'Marital Status',    labelPT: 'Estado Civil' },
+  { id: 'f_rg',           col: 'RG',            labelEN: 'RG',                labelPT: 'RG' },
+  { id: 'f_logradouro',   col: 'Logradouro',    labelEN: 'Street Address',    labelPT: 'Logradouro' },
+  { id: 'f_numero',       col: 'Numero',        labelEN: 'Number',            labelPT: 'Número' },
+  { id: 'f_complemento',  col: 'Complemento',   labelEN: 'Complement',        labelPT: 'Complemento' },
+  { id: 'f_bairro',       col: 'Bairro',        labelEN: 'Neighborhood',      labelPT: 'Bairro' },
+  { id: 'f_cidade',       col: 'Cidade',        labelEN: 'City',              labelPT: 'Cidade' },
+  { id: 'f_estado',       col: 'Estado',        labelEN: 'State',             labelPT: 'Estado' },
+];
+
+// Campos que exigem documento comprobatório
+const GRUPOS_DOCUMENTO = [
+  { id: 'docNome',       campos: ['f_contratante'],                                              labelEN: 'Proof of name change (e.g. ID, certificate)', labelPT: 'Comprovante de alteração de nome (ex: RG, certidão)' },
+  { id: 'docEstadoCivil',campos: ['f_estadoCivil'],                                              labelEN: 'Proof of marital status (e.g. marriage certificate)', labelPT: 'Comprovante de estado civil (ex: certidão)' },
+  { id: 'docEndereco',   campos: ['f_logradouro','f_numero','f_complemento','f_bairro','f_cidade','f_estado'], labelEN: 'Proof of address (e.g. utility bill)', labelPT: 'Comprovante de endereço (ex: conta de luz)' },
+];
+
+function getFieldLabel(id) {
+  const f = EDITABLE_FIELDS.find(x => x.id === id);
+  if (!f) return id;
+  return currentLang === 'en' ? f.labelEN : f.labelPT;
+}
+
+// ══════════════════════════════════════════════════════
+//  ESTADO GLOBAL
+// ══════════════════════════════════════════════════════
+let currentData    = null;
+let currentRows    = [];
+let originalValues = {};
+let lastChanges    = [];
+let lastProtocolo  = '';
+const selectedFiles = {};
+
+// ══════════════════════════════════════════════════════
+//  MÁSCARA CPF
+// ══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const cpfInput = document.getElementById('cpfInput');
+  if (cpfInput) {
+    cpfInput.addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+      else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+      else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+      this.value = v;
+    });
+    cpfInput.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  }
+});
+
+// ══════════════════════════════════════════════════════
+//  JSONP — único método que funciona com Google Workspace
+// ══════════════════════════════════════════════════════
+// Fetch via Cloud Function proxy — CORS habilitado
+async function jsonpFetch(params) {
+  // Usa POST para payloads grandes (upload de chunks), GET para o resto
+  const isLarge = JSON.stringify(params).length > 2000;
+  let res;
+  if (isLarge) {
+    res = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+  } else {
+    const qs  = new URLSearchParams(params).toString();
+    res = await fetch(`${PROXY_URL}?${qs}`, { method: 'GET' });
+  }
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch(e) { throw new Error('Resposta inválida: ' + text.slice(0,100)); }
+}
+
+// ══════════════════════════════════════════════════════
+//  LOGIN
+// ══════════════════════════════════════════════════════
+async function doLogin() {
+  const cpf = document.getElementById('cpfInput').value.trim();
+  if (cpf.replace(/\D/g,'').length < 11) {
+    showLoginAlert(currentLang === 'en' ? 'Please enter a valid 11-digit CPF.' : 'Digite um CPF válido com 11 dígitos.');
+    return;
+  }
+  setLoginLoading(true);
+  hideLoginAlert();
+  try {
+    const data = await jsonpFetch({ action: 'buscar', cpf });
+    if (data.erro) {
+      showLoginAlert(data.erro);
+    } else {
+      currentRows = data.rows;
+      currentData = data.rows[0];
+      renderProfile(currentData, data.rows);
+    }
+  } catch (err) {
+    showLoginAlert(currentLang === 'en' ? 'Connection error. Please check your internet.' : 'Erro de conexão. Verifique sua internet.');
+    console.error('Login error:', err);
+  } finally {
+    setLoginLoading(false);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  RENDER PROFILE
+// ══════════════════════════════════════════════════════
+function renderProfile(data, rows) {
+  document.getElementById('loginScreen').style.display    = 'none';
+  document.getElementById('thankYouScreen').style.display = 'none';
+  document.getElementById('profileScreen').style.display  = 'block';
+
+  const nome = data.Contratante || '?';
+  document.getElementById('avatarInitial').textContent = nome.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent   = nome;
+  document.getElementById('profileMeta').textContent   = `CPF: ${data.CPF}  |  ${currentLang === 'en' ? 'Code' : 'Código'}: ${data['Cli/For']}`;
+
+  document.getElementById('f_cliFor').value = data['Cli/For'] || '';
+  document.getElementById('f_cpf').value    = data.CPF        || '';
+
+  const wrap = document.getElementById('alunosWrap');
+  wrap.innerHTML = '';
+  const ids = [...new Set(rows.map(r => r['ID do(a) aluno(a)']).filter(Boolean))];
+  document.getElementById('f_idAluno').value = ids.join(', ') || '—';
+  ids.forEach(id => {
+    const tag = document.createElement('span');
+    tag.className   = 'aluno-tag';
+    tag.textContent = `${currentLang === 'en' ? 'Student' : 'Aluno'} ${id}`;
+    wrap.appendChild(tag);
+  });
+
+  originalValues = {};
+  EDITABLE_FIELDS.forEach(f => {
+    const el  = document.getElementById(f.id);
+    if (!el) return;
+    const val = data[f.col] || '';
+    if (el.tagName === 'SELECT') {
+      const opt = [...el.options].find(o => o.value === val);
+      el.value = opt ? val : '';
+    } else {
+      el.value = val;
+    }
+    originalValues[f.id] = el.value;
+    el.classList.remove('modified');
+    const ind = document.getElementById('ind_' + f.id);
+    if (ind) ind.classList.remove('show');
+  });
+
+  document.getElementById('changesBox').classList.remove('show');
+  document.getElementById('changesList').innerHTML = '';
+  document.getElementById('btnSave').disabled = true;
+  document.getElementById('saveErrorAlert').classList.remove('show');
+  document.getElementById('docUploadContainer').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════
+//  MARK CHANGED
+// ══════════════════════════════════════════════════════
+function markChanged(el) {
+  const changed = el.value !== originalValues[el.id];
+  el.classList.toggle('modified', changed);
+  const ind = document.getElementById('ind_' + el.id);
+  if (ind) ind.classList.toggle('show', changed);
+  updateChangesSummary();
+  checkDocRequired();
+}
+
+function updateChangesSummary() {
+  const changes = getChanges();
+  const box     = document.getElementById('changesBox');
+  const list    = document.getElementById('changesList');
+  document.getElementById('btnSave').disabled = !changes.length;
+  if (!changes.length) { box.classList.remove('show'); return; }
+  box.classList.add('show');
+  list.innerHTML = changes.map(c => `
+    <div class="change-item">
+      <span class="field-name">${c.label}:</span>
+      <span class="old-val">${c.old || (currentLang==='en'?'(empty)':'(vazio)')}</span>
+      <span class="arrow">→</span>
+      <span class="new-val">${c.new || (currentLang==='en'?'(empty)':'(vazio)')}</span>
+    </div>`).join('');
+}
+
+function getChanges() {
+  return EDITABLE_FIELDS
+    .map(f => ({
+      field: f.col,
+      label: getFieldLabel(f.id),
+      old:   originalValues[f.id] || '',
+      new:   document.getElementById(f.id)?.value || '',
+    }))
+    .filter(c => c.old !== c.new);
+}
+
+// ══════════════════════════════════════════════════════
+//  UPLOAD DE DOCUMENTOS
+// ══════════════════════════════════════════════════════
+function checkDocRequired() {
+  const changes   = getChanges();
+  const container = document.getElementById('docUploadContainer');
+  container.innerHTML = '';
+
+  GRUPOS_DOCUMENTO.forEach(grupo => {
+    const ativado = changes.some(c => {
+      const f = EDITABLE_FIELDS.find(x => x.col === c.field);
+      return f && grupo.campos.includes(f.id);
+    });
+    if (ativado) container.appendChild(buildUploadBox(grupo));
+    else delete selectedFiles[grupo.id];
+  });
+}
+
+function buildUploadBox(grupo) {
+  const label = currentLang === 'en' ? grupo.labelEN : grupo.labelPT;
+  const box   = document.createElement('div');
+  box.id      = 'uploadBox_' + grupo.id;
+  box.style.cssText = 'background:#fff8f0;border:2px solid var(--red);border-radius:12px;padding:18px 22px;margin-top:14px;';
+  box.innerHTML = `
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <div>
+        <p style="font-size:13px;font-weight:600;color:var(--red);margin:0;">${currentLang==='en'?'Supporting document required':'Documento comprobatório obrigatório'}</p>
+        <p style="font-size:12px;color:var(--gray);margin:2px 0 0;">${label}</p>
+      </div>
+    </div>
+    <div id="drop_${grupo.id}" onclick="document.getElementById('input_${grupo.id}').click()"
+         ondragover="event.preventDefault();this.style.background='#fff0f0';"
+         ondragleave="this.style.background='white';"
+         ondrop="handleDrop(event,'${grupo.id}')"
+         style="border:2px dashed rgba(191,10,48,.3);border-radius:8px;padding:20px;text-align:center;cursor:pointer;background:white;transition:background .2s;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="1.5" style="margin-bottom:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <p style="font-size:13px;color:var(--gray);margin:0;">${currentLang==='en'?'Click or drag file here':'Clique ou arraste o arquivo aqui'}</p>
+      <p style="font-size:11px;color:#aaa;margin-top:3px;">${currentLang==='en'?'All formats accepted':'Todos os formatos aceitos'}</p>
+    </div>
+    <input type="file" id="input_${grupo.id}" style="display:none;" onchange="handleFileSelect(this,'${grupo.id}')"/>
+    <div id="info_${grupo.id}" style="display:none;margin-top:10px;background:white;border:1px solid #ddd;border-radius:8px;padding:9px 14px;align-items:center;gap:10px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="20 6 9 16 4 11"/></svg>
+      <span id="name_${grupo.id}" style="font-size:13px;color:var(--navy);font-weight:500;flex:1;"></span>
+      <span onclick="removeFile('${grupo.id}')" style="cursor:pointer;color:var(--red);font-size:18px;line-height:1;">×</span>
+    </div>`;
+  return box;
+}
+
+function handleFileSelect(input, grupoId) {
+  if (input.files?.[0]) setFile(input.files[0], grupoId);
+}
+function handleDrop(event, grupoId) {
+  event.preventDefault();
+  document.getElementById('drop_' + grupoId).style.background = 'white';
+  if (event.dataTransfer.files?.[0]) setFile(event.dataTransfer.files[0], grupoId);
+}
+function setFile(file, grupoId) {
+  selectedFiles[grupoId] = file;
+  document.getElementById('name_' + grupoId).textContent = file.name + ' (' + (file.size/1024).toFixed(0) + ' KB)';
+  const info = document.getElementById('info_' + grupoId);
+  info.style.display = 'flex';
+  document.getElementById('drop_' + grupoId).style.borderColor = 'var(--green)';
+}
+function removeFile(grupoId) {
+  delete selectedFiles[grupoId];
+  const input = document.getElementById('input_' + grupoId);
+  if (input) input.value = '';
+  const info  = document.getElementById('info_' + grupoId);
+  if (info)  info.style.display = 'none';
+  const drop  = document.getElementById('drop_' + grupoId);
+  if (drop)  drop.style.borderColor = 'rgba(191,10,48,.3)';
+}
+
+// ══════════════════════════════════════════════════════
+//  SAVE
+// ══════════════════════════════════════════════════════
+async function doSave() {
+  const changes = getChanges();
+  if (!changes.length) return;
+  setSaveLoading(true);
+  document.getElementById('saveErrorAlert').classList.remove('show');
+
+  // Verifica documentos obrigatórios
+  const gruposNecessarios = GRUPOS_DOCUMENTO.filter(g =>
+    changes.some(c => {
+      const f = EDITABLE_FIELDS.find(x => x.col === c.field);
+      return f && g.campos.includes(f.id);
+    })
+  );
+  const gruposFaltando = gruposNecessarios.filter(g => !selectedFiles[g.id]);
+  if (gruposFaltando.length > 0) {
+    document.getElementById('saveErrorMsg').textContent = currentLang === 'en'
+      ? 'Please attach all required supporting documents.'
+      : 'Por favor, anexe todos os documentos comprobatórios obrigatórios.';
+    document.getElementById('saveErrorAlert').classList.add('show');
+    setSaveLoading(false);
+    return;
+  }
+
+  // Gera protocolo
+  const _now = new Date();
+  const _pad = n => String(n).padStart(2,'0');
+  const protocolo = `#${_now.getFullYear()}${_pad(_now.getMonth()+1)}${_pad(_now.getDate())}-${_pad(_now.getHours())}${_pad(_now.getMinutes())}${_pad(_now.getSeconds())}`;
+
+  try {
+    // ETAPA 1: Salva dados de texto (sem arquivo — payload pequeno)
+    const payload = {
+      action:    'atualizar',
+      cpf:       currentData.CPF,
+      cliFor:    currentData['Cli/For'],
+      changes,
+      protocolo,
+      timestamp: _now.toISOString(),
+      docs:      [],
+    };
+
+    const data = await jsonpFetch({
+      action: 'atualizar',
+      dados:  btoa(unescape(encodeURIComponent(JSON.stringify(payload)))),
+    });
+
+    if (!data.ok) {
+      document.getElementById('saveErrorMsg').textContent = data.erro || (currentLang === 'en' ? 'Error saving.' : 'Erro ao salvar.');
+      document.getElementById('saveErrorAlert').classList.add('show');
+      setSaveLoading(false);
+      return;
+    }
+
+    // ETAPA 2: Envia arquivos em chunks
+    for (const grupo of gruposNecessarios) {
+      const file = selectedFiles[grupo.id];
+      if (!file) continue;
+      await uploadEmChunks(file, grupo.id, protocolo, currentData.CPF);
+    }
+
+    lastChanges   = changes;
+    lastProtocolo = protocolo;
+    Object.keys(selectedFiles).forEach(id => delete selectedFiles[id]);
+    document.getElementById('docUploadContainer').innerHTML = '';
+    showThankYou();
+
+  } catch (err) {
+    document.getElementById('saveErrorMsg').textContent = currentLang === 'en' ? 'Connection error. Please try again.' : 'Erro de conexão. Tente novamente.';
+    document.getElementById('saveErrorAlert').classList.add('show');
+    console.error('Save error:', err);
+  } finally {
+    setSaveLoading(false);
+  }
+}
+
+// Upload em chunks via POST direto ao Apps Script (sem proxy)
+async function uploadEmChunks(file, grupoId, protocolo, cpf) {
+  const base64 = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload  = () => res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+
+  const CHUNK  = 4000; // 4KB — máximo seguro para URL
+  const chunks = [];
+  for (let i = 0; i < base64.length; i += CHUNK) chunks.push(base64.slice(i, i + CHUNK));
+  const total  = chunks.length;
+
+  for (let i = 0; i < total; i++) {
+    const chunkPayload = {
+      action: 'uploadChunk', grupoId, protocolo, cpf,
+      nome: file.name, mime: file.type || 'application/octet-stream',
+      chunk: chunks[i], chunkIdx: i, chunkTotal: total,
+    };
+    // Envia via proxy usando GET com dados pequenos por chunk
+    const dadosStr = JSON.stringify(chunkPayload);
+    const dadosB64 = btoa(unescape(encodeURIComponent(dadosStr)));
+    const res = await fetch(`${PROXY_URL}?action=uploadChunk&dados=${encodeURIComponent(dadosB64)}`);
+    if (!res.ok) throw new Error('Upload chunk erro HTTP ' + res.status);
+    const txt = await res.text();
+    let json;
+    try { json = JSON.parse(txt); } catch(e) { throw new Error('Resposta inválida: ' + txt.slice(0,100)); }
+    if (json.erro) throw new Error(json.erro);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  THANK YOU
+// ══════════════════════════════════════════════════════
+function showThankYou() {
+  document.getElementById('profileScreen').style.display  = 'none';
+  document.getElementById('thankYouScreen').style.display = 'block';
+
+  const nome       = currentData.Contratante || '';
+  const firstName  = nome.split(' ')[0];
+  document.getElementById('tyName').textContent = firstName;
+  document.getElementById('tyTitle').innerHTML  = currentLang === 'en'
+    ? `Thank you, <span class="ty-name" id="tyName">${firstName}</span>!`
+    : `Obrigado(a), <span class="ty-name" id="tyName">${firstName}</span>!`;
+
+  const sumEl  = document.getElementById('tySummary');
+  const title  = currentLang === 'en' ? 'Summary of changes' : 'Resumo das alterações';
+  sumEl.innerHTML = `<div class="ty-sum-title">${title}</div>` +
+    lastChanges.map(c => `
+      <div class="ty-item">
+        <span class="ty-item-field">${c.label}</span>
+        <div class="ty-item-vals">
+          <span class="ty-old">${c.old || '—'}</span>
+          <span class="ty-arr">→</span>
+          <span class="ty-new">${c.new || '—'}</span>
+        </div>
+      </div>`).join('');
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const ts  = `${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById('tyTs').textContent      = ts;
+  document.getElementById('tyProtocol').textContent = `${currentLang==='en'?'Protocol':'Protocolo'} ${lastProtocolo}`;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════
+//  LOGOUT
+// ══════════════════════════════════════════════════════
+function doLogout() {
+  currentData = null; currentRows = []; originalValues = {};
+  lastChanges = []; lastProtocolo = '';
+  Object.keys(selectedFiles).forEach(id => delete selectedFiles[id]);
+  document.getElementById('profileScreen').style.display  = 'none';
+  document.getElementById('thankYouScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display    = 'block';
+  document.getElementById('docUploadContainer').innerHTML = '';
+  document.getElementById('cpfInput').value = '';
+  hideLoginAlert();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════
+//  HELPERS UI
+// ══════════════════════════════════════════════════════
+function showLoginAlert(msg) {
+  document.getElementById('loginAlertMsg').textContent = msg;
+  document.getElementById('loginAlert').classList.add('show');
+}
+function hideLoginAlert() { document.getElementById('loginAlert').classList.remove('show'); }
+
+function setLoginLoading(on) {
+  const btn = document.getElementById('btnLogin');
+  const txt = document.getElementById('loginBtnText');
+  btn.disabled  = on;
+  txt.innerHTML = on
+    ? `<span class="spinner"></span> ${currentLang==='en'?'Searching…':'Buscando…'}`
+    : (currentLang==='en'?'Access Registration':'Acessar Cadastro');
+}
+
+function setSaveLoading(on) {
+  const btn = document.getElementById('btnSave');
+  const txt = document.getElementById('saveBtnText');
+  btn.disabled  = on;
+  txt.innerHTML = on
+    ? `<span class="spinner"></span> ${currentLang==='en'?'Saving…':'Salvando…'}`
+    : (currentLang==='en'?'Save Changes':'Salvar Alterações');
+}
+</script>
+</body>
+</html>
